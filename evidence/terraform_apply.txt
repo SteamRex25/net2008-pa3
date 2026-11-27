@@ -1,7 +1,7 @@
 [0m[1mdocker_volume.pa3_out: Refreshing state... [id=pa3-out][0m
 [0m[1mdocker_network.pa3_net: Refreshing state... [id=05388bc012f3b701e25c6a94a0160a76ab21ec5f5c1f23a9da38d08cdfc7f7a5][0m
 [0m[1mdocker_container.pa3_report: Refreshing state... [id=3a9a2109f2aecf78a46d3b9e9ac12971459d5ed1c1046ae378eea9493d3c7bad][0m
-[0m[1mdocker_container.pa3_app: Refreshing state... [id=20212bab342450dc0faa30c89f9e8a98ea82b35a846beb3a12c428bc0e823f98][0m
+[0m[1mdocker_container.pa3_app: Refreshing state... [id=1c0e30ac7b9566b9941a42bb6fb8c847e13a5b8d7f1554f2040c75e736680587][0m
 
 [0m[1m[32mNo changes.[0m[1m Your infrastructure matches the configuration.[0m
 

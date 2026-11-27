@@ -25,7 +25,8 @@ resource "docker_container" "pa3_app" {
 
   must_run = false
 
-  command = ["/data/access.log", "/out"]
+  entrypoint = ["python", "logsum.py"]
+  command    = ["/data/access.log", "/out"]
 
   labels {
     label = "owner"
