@@ -1,0 +1,42 @@
+---
+- name: Report server initialization
+  hosts: report
+  # had to stop privilage escalation
+  become: false
+  #
+  gather_facts: false
+  tasks:
+    - name: Python installation
+      ansible.builtin.raw: |
+        if command -v python3 >/dev/null 2>&1; then
+          exit 0
+        elif command -v apt-get >/dev/null 2>&1; then
+          apt-get update && apt-get install -y python3
+        fi
+
+- name: Report Server Config
+  hosts: report
+  # for some reason, ansible gets really antsy if I don't stop if from gaining root
+  become: false
+  tasks:
+    - name: Nginx installation
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+        update_cache: true
+
+    - name: Nginx config copy
+      ansible.builtin.template:
+        src: templates/site.conf.j2
+        dest: /etc/nginx/sites-available/default
+      notify: If needed, restart Nginx
+
+    - name: Is Nginx running?
+      ansible.builtin.command:
+        cmd: nginx
+        creates: /run/nginx.pid
+
+  handlers:
+    - name: If needed, restart Nginx
+      ansible.builtin.command:
+        cmd: nginx -s reload

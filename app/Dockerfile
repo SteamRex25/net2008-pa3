@@ -1,5 +1,3 @@
-
-
 FROM python:3.12-slim
 
 
@@ -19,4 +17,4 @@ RUN useradd --no-create-home appout \
 USER appout
 
 
-ENTRYPOINT \["python", "logsum.py"\]
+ENTRYPOINT ["python", "logsum.py"]
