@@ -1,0 +1,23 @@
+
+PLAY [Report server initialization] ********************************************
+
+TASK [Python installation] *****************************************************
+changed: [pa3-report]
+
+PLAY [Report Server Config] ****************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [pa3-report]
+
+TASK [Nginx installation] ******************************************************
+ok: [pa3-report]
+
+TASK [Nginx config copy] *******************************************************
+ok: [pa3-report]
+
+TASK [Is Nginx running?] *******************************************************
+ok: [pa3-report]
+
+PLAY RECAP *********************************************************************
+pa3-report                 : ok=5    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
